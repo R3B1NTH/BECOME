@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal 2027 profile, preferences, vision statement, and notification defaults",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "vision2027": { "type": "string" },
+        "affirmation": { "type": "string" },
+        "currency": { "type": "string" },
+        "units": { "type": "string" },
+        "timeZone": { "type": "string" },
+        "birthday": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"] },
+        "dailyStepGoal": { "type": "integer" },
+        "waterGoalMl": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "quietHoursStart": { "type": "string" },
+        "quietHoursEnd": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "currency", "themeMode", "createdAt", "updatedAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "2027 personal and professional goal with milestones",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "motivation": { "type": "string" },
+        "period": { "type": "string" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" },
+        "progress": { "type": "integer" },
+        "startDate": { "type": "string" },
+        "deadline": { "type": "string" },
+        "notes": { "type": "string" },
+        "milestones": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "status", "progress", "createdAt", "updatedAt"]
+    },
+    "DailyWin": {
+      "title": "DailyWin",
+      "description": "Focused daily win task",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "goalId": { "type": "string" },
+        "estimatedMinutes": { "type": "integer" },
+        "priority": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "reminderTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "title", "completed", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Recurring habit with completion dates and streaks",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "frequency": { "type": "string" },
+        "preferredTime": { "type": "string" },
+        "targetCount": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "completedDates": { "type": "array" },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "completedDates", "createdAt", "updatedAt"]
+    },
+    "VisionItem": {
+      "title": "VisionItem",
+      "description": "Pinterest-style vision board item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "boardCategory": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "quoteText": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "goalId": { "type": "string" },
+        "accentColorKey": { "type": "string" },
+        "cardSize": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "boardCategory", "title", "createdAt", "updatedAt"]
+    },
+    "WellnessLog": {
+      "title": "WellnessLog",
+      "description": "Daily wellness, steps, water, sleep, mood, meal, or workout entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "logKind": { "type": "string" },
+        "steps": { "type": "integer" },
+        "waterMl": { "type": "integer" },
+        "sleepHours": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "mood": { "type": "string" },
+        "energyLevel": { "type": "integer" },
+        "title": { "type": "string" },
+        "activityType": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "calories": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "logKind", "createdAt", "updatedAt"]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Income or expense record in KES or chosen currency",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "txType": { "type": "string", "enum": ["INCOME", "EXPENSE"] },
+        "category": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "txType", "category", "dateKey", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Personal savings or emergency fund goal",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "targetAmount", "currentAmount", "createdAt", "updatedAt"]
+    },
+    "CategoryBudget": {
+      "title": "CategoryBudget",
+      "description": "Monthly spending limit by category",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "monthlyLimit": { "type": "number" },
+        "monthKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "monthlyLimit", "monthKey", "createdAt", "updatedAt"]
+    },
+    "CyberItem": {
+      "title": "CyberItem",
+      "description": "Cybersecurity learning topic, lab, project, certification, or safety checklist item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["TOPIC", "LAB", "PROJECT", "CERT", "CAREER", "SAFETY"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "status": { "type": "string" },
+        "progress": { "type": "integer" },
+        "targetDate": { "type": "string" },
+        "toolsOrLink": { "type": "string" },
+        "costText": { "type": "string" },
+        "notes": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "title", "status", "progress", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Private self-reflection journal entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "mood": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "category", "dateKey", "createdAt", "updatedAt"]
+    },
+    "SpiritualEntry": {
+      "title": "SpiritualEntry",
+      "description": "Bible study, prayer request, answered prayer, or gratitude entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["SCRIPTURE", "PRAYER", "GRATITUDE", "ROUTINE", "EVENT"] },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "referenceText": { "type": "string" },
+        "answered": { "type": "boolean" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "entryType", "title", "dateKey", "createdAt", "updatedAt"]
+    },
+    "RelationshipItem": {
+      "title": "RelationshipItem",
+      "description": "Family or relationship milestone, birthday, or thoughtful action",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "personName": { "type": "string" },
+        "relation": { "type": "string" },
+        "eventTitle": { "type": "string" },
+        "eventType": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "actionNote": { "type": "string" },
+        "reminderEnabled": { "type": "boolean" },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "personName", "eventTitle", "dateKey", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Calendar and daily timeline planner event",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "location": { "type": "string" },
+        "recurring": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "source": { "type": "string" },
+        "goalId": { "type": "string" },
+        "reminderMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "dateKey", "startTime", "endTime", "completed", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Pomodoro and Deep Focus session log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "dateKey": { "type": "string" },
+        "startedAtMs": { "type": "integer" },
+        "goalId": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "taskTitle", "category", "durationMinutes", "completed", "dateKey", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Custom scheduled Android notification rule and history",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "timeText": { "type": "string" },
+        "repeatType": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "string" },
+        "snoozeMinutes": { "type": "integer" },
+        "relatedId": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "timeText", "enabled", "createdAt", "updatedAt"]
+    },
+    "AiReflection": {
+      "title": "AiReflection",
+      "description": "Saved MY BECOMÉ COACH advice, brain dump breakdown, or annual review reflection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "kind": { "type": "string" },
+        "prompt": { "type": "string" },
+        "responseText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "prompt", "responseText", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profile document" },
+    "/users/{userId}/goals/{goalId}": { "schema": { "$ref": "#/entities/Goal" }, "description": "User goals" },
+    "/users/{userId}/dailyWins/{winId}": { "schema": { "$ref": "#/entities/DailyWin" }, "description": "Three daily wins" },
+    "/users/{userId}/habits/{habitId}": { "schema": { "$ref": "#/entities/Habit" }, "description": "Habit tracker entries" },
+    "/users/{userId}/visionItems/{itemId}": { "schema": { "$ref": "#/entities/VisionItem" }, "description": "Vision board items" },
+    "/users/{userId}/wellnessLogs/{logId}": { "schema": { "$ref": "#/entities/WellnessLog" }, "description": "Wellness and workout logs" },
+    "/users/{userId}/transactions/{txId}": { "schema": { "$ref": "#/entities/FinanceTransaction" }, "description": "Financial transactions" },
+    "/users/{userId}/savingsGoals/{goalId}": { "schema": { "$ref": "#/entities/SavingsGoal" }, "description": "Savings goals" },
+    "/users/{userId}/budgets/{budgetId}": { "schema": { "$ref": "#/entities/CategoryBudget" }, "description": "Category budgets" },
+    "/users/{userId}/cyberItems/{itemId}": { "schema": { "$ref": "#/entities/CyberItem" }, "description": "Cybersecurity HQ items" },
+    "/users/{userId}/journalEntries/{entryId}": { "schema": { "$ref": "#/entities/JournalEntry" }, "description": "Private journal entries" },
+    "/users/{userId}/spiritualEntries/{entryId}": { "schema": { "$ref": "#/entities/SpiritualEntry" }, "description": "Spiritual growth records" },
+    "/users/{userId}/relationships/{relId}": { "schema": { "$ref": "#/entities/RelationshipItem" }, "description": "Family and relationships" },
+    "/users/{userId}/calendarEvents/{eventId}": { "schema": { "$ref": "#/entities/CalendarEvent" }, "description": "Calendar planner events" },
+    "/users/{userId}/focusSessions/{sessionId}": { "schema": { "$ref": "#/entities/FocusSession" }, "description": "Pomodoro focus sessions" },
+    "/users/{userId}/reminders/{reminderId}": { "schema": { "$ref": "#/entities/ReminderItem" }, "description": "Custom reminder notifications" },
+    "/users/{userId}/aiReflections/{refId}": { "schema": { "$ref": "#/entities/AiReflection" }, "description": "AI coach reflections and annual review" }
+  }
+}

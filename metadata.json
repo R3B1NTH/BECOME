@@ -1,0 +1,6 @@
+{
+  "name": "BECOMÉ",
+  "description": "Your Life. Your Growth. Your Era. A 2027 personal life management command centre uniting goals, vision boards, wellness, KES finances, cybersecurity career tracking, habits, spirituality, private journaling, calendar, smart notifications, deep focus, and an AI personal coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
